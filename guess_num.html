@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Guess game</title>
+</head>
+<style>
+   body{
+      background-color: rebeccapurple
+   }
+   div{
+      background-color: aqua;
+      border: 2px solid;
+      width: 400px;
+      border-radius: 50px;
+      margin: 20% 30%;
+   }
+    input{
+      padding: 5px;
+      margin: 10px;
+      width: 200px;
+   }
+   button{
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 50px;
+   }
+</style>
+<body>
+<center>
+   <div>
+   <center>
+      <h1>Guess the Number[1 - 10]</h1>
+      <input id="guessnumber" type="number" min="1" max="10">
+      <button onclick="check()">Check</button>
+      <p id="result">You are Wrong/Right</p>
+      <p id="score">Score:10</p>
+   </center>
+   </div>
+ </center>
+<script>
+    var guessnumber = document.getElementById("guessnumber")
+    var result = document.getElementById("result")
+    var score = document.getElementById("score")
+    var randomnumber = Math.floor(Math.random()*10)+1
+    var totalscore = 10
+    console.log(randomnumber)
+
+    function endGame(message) {
+        result.textContent = message
+        guessnumber.disabled = true
+        checkBtn.disabled = true
+    }
+
+    function check()
+    {
+       var enternumber = guessnumber.value
+       
+       if(enternumber == "")return
+
+       if(randomnumber == enternumber)
+       {
+          console.log("Right")
+          result.textContent="🎉Right"
+          alert("You Won...")
+       }
+       else{
+          totalscore = totalscore-1
+
+          if(totalscore <= 0){
+             score.textContent = "Score: 0"
+             endGame("💀 Game Over! You Lost")
+             return
+          }  
+          score.textContent = "score:"+totalscore
+          result.textContent = "❌ Wrong! Try again"
+       }
+       guessnumber.value = ""
+
+       guessnumber.focus()
+    }
+
+    guessnumber.addEventListener("keypress", function(event){
+        if(event.key === "Enter"){
+            check()
+        }
+    })
+       
+</script>
+</body>
+</html>
